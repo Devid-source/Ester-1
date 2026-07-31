@@ -1,0 +1,328 @@
+:root {
+    --bg-color: #0d0a1a;
+    --card-bg: rgba(25, 18, 43, 0.85);
+    --primary-color: #ff4b72;
+    --primary-hover: #ff2a57;
+    --accent-color: #ffb3c1;
+    --text-color: #ffffff;
+    --gold-color: #ffd700;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stars-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at bottom, #1b1435 0%, #090a0f 100%);
+    z-index: -1;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 2px solid var(--primary-color);
+    border-radius: 20px;
+    padding: 25px 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 20px rgba(255, 75, 114, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.pixel-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.pixel-title.gold {
+    color: var(--gold-color);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #d1c4e9;
+    margin-bottom: 25px;
+}
+
+.subtext {
+    font-size: 0.85rem;
+    color: #b39ddb;
+    margin-bottom: 10px;
+}
+
+.btn-primary, .btn-secondary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 75, 114, 0.4);
+    transition: transform 0.2s, background 0.2s;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+.btn-secondary {
+    background: #4a2c6d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.chapter-tag {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.story-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.typewriter-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+    min-height: 120px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.quiz-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn-option {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--accent-color);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-option:active {
+    transform: scale(0.98);
+    background: rgba(255, 75, 114, 0.3);
+}
+
+.quiz-feedback {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    min-height: 24px;
+    font-weight: 600;
+}
+
+.quiz-feedback.correct {
+    color: #4caf50;
+}
+
+.quiz-feedback.wrong {
+    color: #ff5252;
+}
+
+.game-header {
+    margin-bottom: 15px;
+}
+
+.game-header h3 { font-size: 1.1rem; }
+.game-header p { font-size: 0.9rem; color: var(--accent-color); }
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 380px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px dashed var(--primary-color);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.target-heart {
+    position: absolute;
+    font-size: 2.2rem;
+    cursor: pointer;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+.modal {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: #1f1633;
+    border: 2px solid var(--accent-color);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.modal-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+.modal-content h4 { margin-bottom: 10px; color: var(--accent-color); }
+.modal-content p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 15px; }
+
+.motives-card {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.motives-grid {
+    overflow-y: auto;
+    max-height: 55vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 5px;
+    margin-top: 10px;
+}
+
+.motive-item {
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 4px solid var(--primary-color);
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+    text-align: left;
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.4s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.credits-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.credits-content {
+    position: absolute;
+    width: 100%;
+    top: 100%;
+    animation: rollCredits 22s linear forwards;
+}
+
+@keyframes rollCredits {
+    0% { top: 100%; }
+    70% { top: -10%; }
+    100% { top: -10%; }
+}
+
+.credit-label { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+.credit-value { font-size: 1.1rem; font-weight: bold; margin-bottom: 10px; }
+
+.compiler-box {
+    margin-top: 30px;
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 15px;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s;
+}
+
+.error-box {
+    color: #ff5555;
+    margin-top: 15px;
+    font-family: monospace;
+    text-align: left;
+}
+
+.error-title { font-weight: bold; }
+.error-msg { font-size: 0.9rem; margin-top: 5px; line-height: 1.4; }
+
+.final-banner {
+    margin-top: 25px;
+    border-top: 1px solid var(--accent-color);
+    padding-top: 15px;
+}
+
+.final-banner h2 { font-family: 'Press Start 2P', cursive; font-size: 0.9rem; color: var(--gold-color); }
+.final-banner .status { font-size: 0.85rem; color: #aaa; margin-top: 5px; }

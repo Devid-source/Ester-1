@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aventura de un nugget ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <section id="screen-start" class="screen active">
+        <div class="card start-card">
+            <h1 class="pixel-title">Aventura de un nugget</h1>
+            <p class="subtitle">Comenzando...</p>
+            <button id="btn-start" class="btn-primary">Comenzar</button>
+        </div>
+    </section>
+
+    <section id="screen-story" class="screen">
+        <div class="card story-card">
+            <div id="chapter-tag" class="chapter-tag">CAPÍTULO I</div>
+            <h2 id="story-title" class="story-title">Título</h2>
+            <div id="story-text" class="typewriter-text"></div>
+            <button id="btn-next-story" class="btn-primary hidden">Continuar ▶</button>
+        </div>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+        <div class="card quiz-card">
+            <div class="chapter-tag">VERIFICACIÓN DE PLAYER TWO</div>
+            <h3 id="quiz-question" class="story-title">Cargando pregunta...</h3>
+            <div id="quiz-options" class="quiz-options-container"></div>
+            <p id="quiz-feedback" class="quiz-feedback"></p>
+        </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+        <div class="game-header">
+            <h3>Encuentra los recuerdos de Ester ❤️</h3>
+            <p>Toca los corazones que aparecen: <span id="memories-count">0</span> / 5</p>
+        </div>
+        <div id="game-area" class="game-area"></div>
+        
+        <div id="memory-modal" class="modal hidden">
+            <div class="modal-content">
+                <span id="modal-icon" class="modal-icon">❤️</span>
+                <h4 id="modal-title">¡Recuerdo Desbloqueado!</h4>
+                <p id="modal-text">Texto del recuerdo...</p>
+                <button id="btn-close-modal" class="btn-secondary">Guardar Recuerdo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-motives" class="screen">
+        <div class="card motives-card">
+            <h2 class="pixel-title">5 Razones</h2>
+            <p class="subtext">Especial 1 de Agosto — Día de la Novia ✨</p>
+            <div id="motives-list" class="motives-grid"></div>
+            <button id="btn-to-final" class="btn-primary hidden">Ver Final ❤️</button>
+        </div>
+    </section>
+
+    <section id="screen-final" class="screen">
+        <div class="credits-container">
+            <div id="credits-content" class="credits-content">
+                <h1 class="pixel-title gold">NUESTRA HISTORIA</h1>
+                <br><br>
+                <p class="credit-label">Creado por:</p>
+                <p class="credit-value">Saphiel</p>
+                <br>
+                <p class="credit-label">Protagonista:</p>
+                <p class="credit-value">Ester</p>
+                <br>
+                <p class="credit-label">Fecha Especial:</p>
+                <p class="credit-value">1 de Agosto — Día de la Novia</p>
+                <br>
+                <p class="credit-label">Nuestro día:</p>
+                <p class="credit-value">El 7 de cada mes</p>
+                <br><br><br>
+                <div id="compiler-box" class="compiler-box hidden">
+                    <p id="compiling-text">Compilando recuerdos...</p>
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <p id="progress-percent">0%</p>
+                    
+                    <div id="error-box" class="error-box hidden">
+                        <p class="error-title">⚠️ Mensaje Especial:</p>
+                        <p class="error-msg">"Terminando con todo, quisiera que celebremos esta fecha juntos. Ya que simbolizas algo significativo para mí, y para ello quiero construir algo contigo, los dos juntos. Tanto deseo descansar contigo después de trabajar 😉❤️"</p>
+                    </div>
+
+                    <div id="final-banner" class="final-banner hidden">
+                        <h2>PLAYER TWO ENCONTRADO ❤️</h2>
+                        <p class="status">¡Feliz Día de la Novia, Ester!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
